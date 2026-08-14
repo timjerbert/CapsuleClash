@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ckudr8chj1kgo"]
+
+[ext_resource type="PackedScene" uid="uid://dvm023jtqlv13" path="res://Assets/Dev/Ball.glb" id="1_xhfnw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4bgtc"]
+radius = 1.0
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=906986336]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1349449612]
+shape = SubResource("SphereShape3D_4bgtc")
+
+[node name="Ball" parent="." unique_id=1087044997 instance=ExtResource("1_xhfnw")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=726823313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.486382, 5.9701037)

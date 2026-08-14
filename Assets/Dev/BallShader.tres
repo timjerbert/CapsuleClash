@@ -1,0 +1,77 @@
+[gd_resource type="VisualShader" format=3 uid="uid://b4f22mqg1bhg3"]
+
+[ext_resource type="Texture2D" uid="uid://0c621qf0f5uh" path="res://Assets/Dev/Ball_Ball.png" id="1_v8yvq"]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_v8yvq"]
+constant = 10.0
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_mkss1"]
+constant = 2.471
+
+[sub_resource type="VisualShaderNodeProximityFade" id="VisualShaderNodeProximityFade_v8yvq"]
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_mkss1"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(0.7, 0.7, 0.7), 2, Vector3(0.5, 0.5, 0.5)]
+op_type = 3
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_8vaea"]
+texture = ExtResource("1_v8yvq")
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_2ismn"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(1, 1, 1), 2, Vector3(0.5, 0.5, 0.5)]
+op_type = 3
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_1gnns"]
+parameter_name = "BallPrimary"
+qualifier = 2
+default_value_enabled = true
+default_value = Color(0, 0.4024624, 0.40284914, 1)
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_3ds2g"]
+parameter_name = "BallSecondary"
+qualifier = 2
+default_value_enabled = true
+default_value = Color(1, 0.043137256, 1, 1)
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_f4l7u"]
+parameter_name = "Alpha"
+qualifier = 2
+default_value_enabled = true
+default_value = 0.1
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_8vaea"]
+constant = 2.393
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_2ismn"]
+constant = 2.471
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_1gnns"]
+
+[resource]
+nodes/vertex/0/position = Vector2(546.6667, 266.66666)
+nodes/fragment/0/position = Vector2(493.33334, 93.333336)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_8vaea")
+nodes/fragment/2/position = Vector2(-480, 266.66666)
+nodes/fragment/3/node = SubResource("VisualShaderNodeMix_2ismn")
+nodes/fragment/3/position = Vector2(-105.48563, 347.8477)
+nodes/fragment/4/node = SubResource("VisualShaderNodeColorParameter_1gnns")
+nodes/fragment/4/position = Vector2(-613.3333, 613.3333)
+nodes/fragment/5/node = SubResource("VisualShaderNodeColorParameter_3ds2g")
+nodes/fragment/5/position = Vector2(-600, 840)
+nodes/fragment/6/node = SubResource("VisualShaderNodeFloatParameter_f4l7u")
+nodes/fragment/6/position = Vector2(-160, -160)
+nodes/fragment/7/node = SubResource("VisualShaderNodeFloatConstant_8vaea")
+nodes/fragment/7/position = Vector2(586.6667, 253.33333)
+nodes/fragment/8/node = SubResource("VisualShaderNodeFloatConstant_2ismn")
+nodes/fragment/8/position = Vector2(26.666666, 253.33333)
+nodes/fragment/9/node = SubResource("VisualShaderNodeFloatConstant_1gnns")
+nodes/fragment/9/position = Vector2(586.6667, 213.33333)
+nodes/fragment/10/node = SubResource("VisualShaderNodeFloatConstant_v8yvq")
+nodes/fragment/10/position = Vector2(586.6667, 506.66666)
+nodes/fragment/11/node = SubResource("VisualShaderNodeFloatConstant_mkss1")
+nodes/fragment/11/position = Vector2(613.3333, 800)
+nodes/fragment/12/node = SubResource("VisualShaderNodeProximityFade_v8yvq")
+nodes/fragment/12/position = Vector2(-186.66667, 93.333336)
+nodes/fragment/13/node = SubResource("VisualShaderNodeMix_mkss1")
+nodes/fragment/13/position = Vector2(333.33334, -120)
+nodes/fragment/connections = PackedInt32Array(5, 0, 3, 1, 2, 0, 3, 2, 4, 0, 3, 0, 7, 0, 0, 4, 8, 0, 0, 13, 9, 0, 0, 3, 10, 0, 0, 11, 11, 0, 0, 18, 3, 0, 0, 0, 6, 0, 13, 0, 12, 0, 13, 2, 13, 0, 0, 1)

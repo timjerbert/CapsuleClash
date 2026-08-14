@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://mgp02mkor0at"]
+
+[ext_resource type="Shader" uid="uid://b4f22mqg1bhg3" path="res://Assets/Dev/BallShader.tres" id="1_i5arm"]
+[ext_resource type="ArrayMesh" uid="uid://cca0fpd7mofcm" path="res://Assets/Dev/Ball.obj" id="1_jka67"]
+[ext_resource type="ArrayMesh" uid="uid://b5433lef8umgl" path="res://Assets/Dev/ParabolicRamp.obj" id="1_jsk3o"]
+[ext_resource type="Script" uid="uid://crtfvxvlhu6fk" path="res://Player.gd" id="1_noarx"]
+[ext_resource type="ArrayMesh" uid="uid://bakubnv2sinh1" path="res://Assets/Dev/Critter.obj" id="1_wc5p8"]
+[ext_resource type="Texture2D" uid="uid://dws2q2cdqrjvt" path="res://Assets/Dev/ParabolicRamp_base.png" id="2_4arys"]
+[ext_resource type="Texture2D" uid="uid://ctb7l21rft2vf" path="res://Assets/Dev/Critter2_Head.png" id="2_jsk3o"]
+[ext_resource type="AudioStream" uid="uid://dulfagyltvx44" path="res://Assets/Sounds/BallBump1.wav" id="2_km7n9"]
+[ext_resource type="Script" uid="uid://dv8o0vw2eo70w" path="res://CameraController.gd" id="3_a0tk4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6iypd"]
+albedo_texture = ExtResource("2_4arys")
+
+[sub_resource type="PrismMesh" id="PrismMesh_4bgtc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x3856"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a0tk4"]
+friction = 17.0
+bounce = 0.37
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4arys"]
+albedo_texture = ExtResource("2_jsk3o")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+clearcoat_enabled = true
+backlight_enabled = true
+backlight = Color(0.25, 0.25, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkss1"]
+albedo_color = Color(0.19708335, 0.17825222, 0.12045667, 1)
+backlight_enabled = true
+backlight = Color(0.2509804, 0.2509804, 0.2509804, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_km5q3"]
+albedo_color = Color(0.37327793, 0.4626457, 0.38735124, 1)
+backlight_enabled = true
+backlight = Color(0.2509804, 0.2509804, 0.2509804, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4bgtc"]
+render_priority = 0
+shader = ExtResource("1_i5arm")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4bgtc"]
+radius = 1.0
+
+[node name="Node3D" type="Node3D" unique_id=902892485]
+
+[node name="Map" type="Node3D" parent="." unique_id=689789499]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
+
+[node name="CSGMesh3D6" type="CSGMesh3D" parent="Map" unique_id=54266122]
+transform = Transform3D(5.657, 0, 0, 0, 6.296, 0, 0, 0, 7.194, -19.42294, -18.186152, -40.45993)
+use_collision = true
+mesh = ExtResource("1_jsk3o")
+material = SubResource("StandardMaterial3D_6iypd")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="Map" unique_id=2048853866]
+transform = Transform3D(5.6565175, 0, 0, 0, 5.7455425, 0, 0, 0, 15.614425, 5.7776394, 12.814749, 34.955257)
+use_collision = true
+mesh = ExtResource("1_jsk3o")
+material = SubResource("StandardMaterial3D_6iypd")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="Map" unique_id=596708189]
+transform = Transform3D(75.93591, 0, 0, 0, 14.957879, 0, 0, 0, 64.7698, 20.611717, -4.6978736, -32.563976)
+use_collision = true
+mesh = SubResource("PrismMesh_4bgtc")
+material = SubResource("StandardMaterial3D_x3856")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="Map" unique_id=1929951723]
+transform = Transform3D(24.9905, 0, 0, 0, 7.305201, 0, 0, 0, 7.9953003, 18.156332, 0.8453114, 2.4707434)
+use_collision = true
+mesh = SubResource("PrismMesh_4bgtc")
+material = SubResource("StandardMaterial3D_x3856")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="Map" unique_id=2107798204]
+transform = Transform3D(23.974916, 0, 0, 0, 19.744596, 0, 0, 0, 22.60748, -7.9062085, -11.42098, 7.631773)
+use_collision = true
+mesh = SubResource("PrismMesh_4bgtc")
+material = SubResource("StandardMaterial3D_x3856")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Map" unique_id=1215401980]
+transform = Transform3D(4.9990497, 0, 0, 0, 2.7028134, 0, 0, 0, 2.8275962, 2.6089253, -0.10325469, 0.6455079)
+use_collision = true
+mesh = SubResource("PrismMesh_4bgtc")
+material = SubResource("StandardMaterial3D_x3856")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Map" unique_id=530899692]
+transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000002, -18.52886, -12.069425, -7.561299)
+use_collision = true
+size = Vector3(19.382446, 1, 53.21582)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Map" unique_id=945675365]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 1.8167114, -1.9706652, 0.6455079)
+use_collision = true
+size = Vector3(19.382446, 1, 15.916016)
+
+[node name="CSGMesh3D7" type="CSGMesh3D" parent="Map" unique_id=623830292]
+transform = Transform3D(-5.657, 0, -6.2891945e-07, 0, 6.2960005, 0, 4.9455065e-07, 0, -7.1940002, -27.635145, -18.186152, -69.56643)
+use_collision = true
+mesh = ExtResource("1_jsk3o")
+material = SubResource("StandardMaterial3D_6iypd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=134768676]
+transform = Transform3D(1, 0, 0, 0, 0.22325683, 0.97475964, 0, -0.97475964, 0.22325683, 0, 4.091561, 0)
+light_indirect_energy = 13.22
+shadow_enabled = true
+shadow_bias = 3.865
+shadow_normal_bias = 0.0
+shadow_reverse_cull_face = true
+shadow_transmittance_bias = 1.095
+shadow_opacity = 0.65
+shadow_blur = 2.355
+
+[node name="Player" type="Node3D" parent="." unique_id=1980535650]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="Marble" type="RigidBody3D" parent="Player" unique_id=962550831]
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_a0tk4")
+gravity_scale = 3.865
+contact_monitor = true
+max_contacts_reported = 10
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Player/Marble" unique_id=142409642]
+stream = ExtResource("2_km7n9")
+max_distance = 35.0
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Player/Marble" unique_id=1530854011]
+transform = Transform3D(0.43, 0, 0, 0, 0.42999998, 0, 0, 0, 0.42999998, 3.7252903e-09, 0.18725228, -9.313225e-10)
+transparency = 1.0
+gi_mode = 0
+gi_lightmap_texel_scale = 1.005
+mesh = ExtResource("1_wc5p8")
+surface_material_override/0 = SubResource("StandardMaterial3D_4arys")
+surface_material_override/1 = SubResource("StandardMaterial3D_mkss1")
+surface_material_override/2 = SubResource("StandardMaterial3D_km5q3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/Marble" unique_id=1178574684]
+material_override = SubResource("ShaderMaterial_4bgtc")
+transparency = 1.0
+gi_mode = 0
+gi_lightmap_texel_scale = 1.005
+mesh = ExtResource("1_jka67")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/Marble" unique_id=2113136048]
+shape = SubResource("SphereShape3D_4bgtc")
+debug_fill = false
+
+[node name="PlayerController" type="Node3D" parent="Player/Marble" unique_id=553338922]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("1_noarx")
+marble_accel = 0.25
+
+[node name="CameraController" type="Node3D" parent="Player" unique_id=486223535]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+script = ExtResource("3_a0tk4")
+
+[node name="HRotation" type="Node3D" parent="Player/CameraController" unique_id=722161486]
+
+[node name="VRotation" type="Node3D" parent="Player/CameraController/HRotation" unique_id=1481577892]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraController/HRotation/VRotation" unique_id=1001381888]
+spring_length = 6.0
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraController/HRotation/VRotation/SpringArm3D" unique_id=1206084425]
