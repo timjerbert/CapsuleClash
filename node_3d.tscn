@@ -153,7 +153,14 @@ debug_fill = false
 [node name="PlayerController" type="Node3D" parent="Player/Marble" unique_id=553338922]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
 script = ExtResource("1_noarx")
+marble_max_speed = null
 marble_accel = 0.25
+marble_yaw_damping = null
+bump_impact_threshold = null
+bump_velocity_delta_threshold = null
+bump_cooldown_seconds = null
+bump_pitch_min = null
+bump_pitch_max = null
 
 [node name="CameraController" type="Node3D" parent="Player" unique_id=486223535]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)

@@ -3,6 +3,9 @@ extends Node3D
 @onready var Marble: RigidBody3D = get_parent()
 @onready var camera_h_rotation: Node3D = get_parent().get_parent().get_node("CameraController/HRotation")
 @onready var bump_player: AudioStreamPlayer3D = Marble.get_node("AudioStreamPlayer3D")
+
+@export var playerName : String = "Username"
+
 @export var marble_max_speed : float = 100
 @export var marble_accel : float = 0.5
 @export var marble_yaw_damping : float = 5.0
